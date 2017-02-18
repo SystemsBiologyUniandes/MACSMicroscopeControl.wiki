@@ -1,4 +1,4 @@
-# MACSMicroscopeControl Instructions
+# MACSMicroscopeControl Instruction
 
 1. Calibrate the constants in the script declareConstants with the manual
 program first, especially the T_FILL_GC_TO_PT and the times of flow from
@@ -10,17 +10,20 @@ it if you want the valves to be turned off after the time you entered.
 4. If you want to abort a valve status before the entered time, press
 Ctrl+C and run allOff() immediately.
 5. The order in which the cells are run is the following
-  1. declareConstants
-  2. loadMicroscope
-  3. setMicroscopePropertiesHama
-  4. loadDaq.
-  5. setExperimentInfo().
-  6. setMicroscopePropertiesBeforeSnap;
-     T_INITIAL = clock;
-      This starts the clock, so it must be run when the GC measurement is
-      started, or record the time at which the GC is when this cell is
-      run.
+  1. (1) declareConstants
+  2. (2) loadMicroscope
+  3. (3) setMicroscopePropertiesHama
+  4. (4) loadDaq.
+  5. (5) setExperimentInfo. A dialog appears to enter the experiment information. When you click OK, the time for  the exeriment starts counting. So **you must enter the correct time difference with the LabView OD measurement program** in the corresponding text box of the dialog.
+All the images and data is stored in the folder determined (by default it is C:/Users/Juan Arias/Desktop/MACS/), inside a folder whose name is the User Name entered in the dialog (we will refer to it as the user folder), and inside of it a folder whose name has the format yyyy-mm-dd_hh-mm-ss_'Media'_'Strain' we will refer to it as the experiment folder.
+The experimentInfo file has the format experimentInfo_yyyy-mm-dd_hh-mm-ss_'User'_'Strain'.txt and it is saved in the experiment folder.
+Inside the experiment folder two files are created whose names start both start with the format yyyy-mm-dd_hh-mm-ss_'Media'_'Strain'_ . Both files have the columns t_gc_pt_i, t_gc_pt_f, t_snaps_i, and t_snaps_f. The first's name ends with tanalysis.csv and has the corresponding times in minutes for each snap set measured from the beginning of the experiment. The second's name ends with tfriendly.csv and has the same times in the format mm-ss-fff (fff = thousandths of seconds)
+  6. setMicroscopePropertiesBeforeSnap
+After this step the devices are ready for starting the first snaps set.
+**Steps 7 (preSnapping), 8 (MACSing with snapping) and 9 (Cleaning) should be repeated for each snaps set.**
   7. Presnapping
-After these steps, the setup is ready for the image taking.
-When you run the cell...
-
+  8. MACSing with snapping images
+  9. Cleaning
+  10. Cleaning final. Run only at the end of the experiment
+  11. Close files
+  12. Run (2a) unloadMicroscope to abort the experiment and before closing MATLAB.
